@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mustafa Mahmoud Karmallah – Embedded & Automotive Engineer</title>
+<style>
+:root{
+  --bg:#eef2f0;--panel:#ffffff;--ink:#10262d;--muted:#4b6168;--line:#c9d6d2;--cu:#a8621f;--cu-ink:#ffffff;--head:#eef2f0e6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2128;--panel:#13303a;--ink:#e8efed;--muted:#9db3b9;--line:#24454f;--cu:#e0954a;--cu-ink:#1a1006;--head:#0d2128e6}}
+:root[data-theme="dark"]{--bg:#0d2128;--panel:#13303a;--ink:#e8efed;--muted:#9db3b9;--line:#24454f;--cu:#e0954a;--cu-ink:#1a1006;--head:#0d2128e6}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cu);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--head);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:980px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.brand{font:600 15px var(--serif);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:6px 12px;border-radius:6px;color:var(--muted);font-size:14px}
+nav a[aria-current="page"]{color:var(--ink);background:var(--panel);box-shadow:inset 0 -2px 0 var(--cu)}
+main{max-width:980px;margin:0 auto;padding:0 20px 64px}
+.page{display:none}.page.on{display:block}
+h1{font:600 clamp(32px,6.4vw,58px)/1.08 var(--serif);letter-spacing:-.01em;margin:56px 0 18px;max-width:17ch}
+h2{font:600 clamp(24px,4vw,32px)/1.2 var(--serif);margin:48px 0 8px}
+h3{font:600 20px/1.3 var(--serif);margin:0}
+p{max-width:64ch;margin:0 0 14px}
+.lead{font-size:19px;color:var(--muted);max-width:56ch}
+.btn{display:inline-block;background:var(--cu);color:var(--cu-ink);font-weight:600;padding:13px 24px;border-radius:8px;text-decoration:none;margin-top:8px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+.trace{width:100%;height:auto;margin:40px 0 0;display:block}
+.trace path{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.4s ease-out forwards}
+.trace .a{stroke:var(--cu)}.trace .b{stroke:var(--muted);animation-delay:.25s}
+.trace text{fill:var(--muted);font:12px var(--mono)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--line);margin-top:48px}
+.facts div{padding:18px 18px 18px 0}
+.facts b{display:block;font:600 17px var(--serif)}
+.facts span{color:var(--muted);font-size:14px}
+.proj{display:grid;grid-template-columns:200px 1fr;gap:8px 32px;padding:32px 0;border-top:1px solid var(--line)}
+.proj aside{font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font:12px var(--mono);border:1px solid var(--cu);color:var(--cu);padding:2px 8px;border-radius:99px;margin-bottom:8px}
+.proj dl{margin:12px 0 0}
+.proj dt{font-weight:600;margin-top:12px}
+.proj dd{margin:2px 0 0;max-width:62ch;color:var(--muted)}
+.proj .stack{font:13px var(--mono);color:var(--muted);margin-top:12px}
+.note{border-left:3px solid var(--cu);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;max-width:68ch;margin-top:24px;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.skill{padding:14px 0;border-top:1px solid var(--line)}
+.skill b{display:block}
+.skill span{color:var(--muted);font-size:15px}
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl li{padding:14px 0;border-top:1px solid var(--line)}
+.tl b{font-family:var(--serif);font-size:17px}
+.tl span{display:block;color:var(--muted);font-size:15px}
+.contact a.big{display:block;font:600 clamp(20px,4vw,28px) var(--serif);padding:16px 0;border-top:1px solid var(--line);text-decoration:none;overflow-wrap:anywhere}
+footer{max-width:980px;margin:0 auto;padding:24px 20px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.stage{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:28px;align-items:center;margin-top:40px;padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stage svg{width:100%;height:auto}
+.gearp{fill:none;stroke:var(--cu);stroke-width:2.5;stroke-linejoin:round}
+.gearp.g2{stroke:var(--muted)}
+.tele{font:13px/1.8 var(--mono);color:var(--muted);min-width:0}
+.tele small{display:block;margin-bottom:6px;font-size:11px}
+.tele .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line)}
+.tele b{color:var(--ink);font-weight:600}
+.tele .log{height:6.2em;overflow:hidden;margin-top:10px;color:var(--cu);white-space:nowrap}
+.viz{width:100%;max-width:170px;height:auto;margin-top:14px;display:block}
+.vs{fill:none;stroke:var(--cu);stroke-width:2;stroke-linejoin:round}
+.vm{fill:none;stroke:var(--muted);stroke-width:1.5}
+.vf{fill:var(--cu);opacity:.3}
+.vr{fill:var(--cu)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.page.on{animation:pg .5s ease}
+@keyframes pg{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m{display:flex;align-items:center;gap:4px;margin-top:10px}
+.m s{position:relative;width:36px;height:6px;border-radius:3px;background:var(--line)}
+.m s.f::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--cu);transform:scaleX(0);transform-origin:left;transition:transform .6s ease .2s}
+.m s:nth-child(2).f::after{transition-delay:.5s}.m s:nth-child(3).f::after{transition-delay:.8s}
+.skill.in .m s.f::after{transform:scaleX(1)}
+.m em{font:12px var(--mono);color:var(--muted);margin-left:10px;font-style:normal}
+.skill{display:grid;grid-template-columns:60px 1fr;column-gap:18px;align-items:start}
+.skill svg{grid-row:1/4;grid-column:1;width:56px;height:56px}
+.skill>:not(svg){grid-column:2}
+.proj .viz{transition:transform .4s ease}.proj:hover .viz{transform:scale(1.07)}
+.tick{font:15px var(--mono);color:var(--muted);margin:0 0 12px}.tick b{color:var(--cu);font-weight:500}
+.cur{display:inline-block;width:2px;height:1em;background:var(--cu);margin-left:2px;vertical-align:-2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:8px}
+.nums div{padding:22px 18px 8px 0}
+.nums b{display:block;font:600 clamp(34px,6vw,52px)/1 var(--serif);color:var(--cu)}
+.nums span{color:var(--muted);font-size:14px}
+.mq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin:20px 0 8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:inline-block;padding:12px 0;font:14px var(--mono);color:var(--muted);animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+#pg{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:var(--cu);z-index:12}
+@media (prefers-reduced-motion:reduce){.mq div,.cur{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.page.on{animation:none}.m s.f::after{transform:scaleX(1);transition:none}}
+@media (max-width:640px){.proj{grid-template-columns:1fr}.btn.alt{margin-left:0}.stage{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="brand" href="#home">Mustafa Mahmoud Karmallah</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#projects">Projects</a><a href="#skills">Skills & Experience</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="home" data-title="Home">
+  <h1>Machines that are smarter, faster, and more reliable.</h1>
+  <p class="lead">I design embedded systems, automotive electronics, and AI-powered automation. I’m a mechatronics engineer working across ESP32, STM32, ROS 2, and industrial control.</p>
+  <a class="btn" href="#projects">View My Projects</a><a class="btn alt" href="#contact">Get in touch</a>
+  <svg class="trace" viewBox="0 0 900 110" role="img" aria-label="CAN bus differential signal, CAN high and CAN low">
+    <path class="a" d="M0 30 H80 V70 H160 V30 H220 V70 H340 V30 H400 V70 H430 V30 H520 V70 H600 V30 H700 V70 H760 V30 H900"/>
+    <path class="b" d="M0 80 H80 V40 H160 V80 H220 V40 H340 V80 H400 V40 H430 V80 H520 V40 H600 V80 H700 V40 H760 V80 H900"/>
+    <text x="4" y="104">CAN H / CAN L: the differential pair behind most vehicle networks</text>
+  </svg>
+  <div class="facts">
+    <div><b>Automotive electronics</b><span>German dual-system diploma in Automotive Mechatronics (AHK & SIS certified)</span></div>
+    <div><b>Embedded and ROS 2</b><span>ESP32, STM32, Arduino, C/C++, Python, ROS 2 Jazzy</span></div>
+    <div><b>Industry and teaching</b><span>Plant fault diagnosis at Sigmatec, ECU work at GB Auto, now leading a technical trainers team</span></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="page" id="projects" data-title="Projects">
+  <h2>Projects</h2>
+  <p class="lead">Each project shows what problem it addresses, what I built, and exactly where it stands today.</p>
+
+  <article class="proj">
+    <aside><span class="tag">Simulation verified</span><br>ROS 2 Jazzy, Gazebo Harmonic</aside>
+    <div>
+      <h3>MADRP: Modular Adaptive Delivery Robot Platform</h3>
+      <dl>
+        <dt>Problem</dt><dd>Indoor delivery robots are usually built for one place. I wanted one platform that adapts to a restaurant, factory, or hospital through configuration, not a rewrite.</dd>
+        <dt>What I built</dt><dd>A ROS 2 workspace with a four-wheel skid-steer robot model, simulated LiDAR, IMU and camera, odometry and TF, a ROS–Gazebo bridge, RViz setup, and a smoke-test script. The test world is a 6.5 × 6.5 m restaurant with a kitchen, five tables, fifteen chairs, a home pad, and an obstacle.</dd>
+        <dt>Where it stands</dt><dd>Topics, TF, and teleoperation are verified in simulation. SLAM mapping and Nav2 are the next stage. The ESP32 and Raspberry Pi hardware is planned and not yet built.</dd>
+      </dl>
+      <div class="stack">ROS 2 · Gazebo · RViz · URDF/SDF · ros_gz_bridge</div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <aside><span class="tag">Design complete</span><br>Graduation project</aside>
+    <div>
+      <h3>Smart Steering Wheel with AI Drowsiness Detection</h3>
+      <dl>
+        <dt>Problem</dt><dd>Driver drowsiness causes accidents, and a warning alone often comes too late.</dd>
+        <dt>What I built</dt><dd>The full system design: an ESP32-CAM running a TinyML model trained in Edge Impulse, a second ESP32 for vehicle-side control over UART, an automated braking trigger, a complete pin mapping, and a priced bill of materials.</dd>
+        <dt>Where it stands</dt><dd>Architecture, wiring, and documentation are finished. Hardware build and testing come next.</dd>
+      </dl>
+      <div class="stack">ESP32-CAM · ESP32 · TinyML · Edge Impulse · UART</div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <aside><span class="tag">Hands-on</span><br>Arduino</aside>
+    <div>
+      <h3>Automated Pharmaceutical Blister Pack Sorting System</h3>
+      <dl>
+        <dt>Problem</dt><dd>Counting and sorting blister packs by hand is slow and error-prone on a production line.</dd>
+        <dt>What I built</dt><dd>An Arduino prototype that simulates a configurable production-line process. Dual IR sensors count the packs and a servo gate sorts them. A phone app starts and stops the line, and the counting and servo-timing parameters are adjustable.</dd>
+      </dl>
+      <div class="stack">Arduino · IR sensors · Servo motor · Mobile control</div></div></article><article class="proj"><aside><span class="tag">Simulation</span><br>MATLAB/Simulink</aside><div><h3>Automated Parking Assist System</h3><dl><dt>Problem</dt><dd>Automated parking needs accurate positioning with a response that is both quick and stable.</dd><dt>What I built</dt><dd>A closed-loop PID control simulation for automated vehicle parking. I evaluated stability, response time, and positioning performance across simulated scenarios.</dd></dl><div class="stack">MATLAB · Simulink · PID control · Sensor feedback</div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <aside><span class="tag">Drawings</span><br>EPE Group training</aside>
+    <div>
+      <h3>Electrical Panel Drawings</h3>
+      <dl>
+        <dt>What I built</dt><dd>Industrial control panel drawings in AutoCAD Electrical, completed during industrial automation training.</dd>
+      </dl>
+      <div class="stack">AutoCAD Electrical · Panel design</div>
+    </div>
+  </article>
+
+  <article class="proj">
+    <aside><span class="tag">CAD</span><br>SolidWorks</aside>
+    <div>
+      <h3>Mechanical Design Set</h3>
+      <dl>
+        <dt>What I built</dt><dd>Shafts, gears, and a gear-shift linkage, combined into a full assembly in SolidWorks.</dd>
+      </dl>
+      <div class="stack">SolidWorks · Assemblies</div></div></article><article class="proj"><aside><span class="tag">2nd of 16</span><br>University competition</aside><div><h3>Sumo Robot</h3><dl><dt>Problem</dt><dd>In a university student-projects course, every student had to build a sumo robot, and the robots competed head to head.</dd><dt>What I built</dt><dd>My own sumo robot built around an ESP32 DevKit V1. Two IR sensors read the white border line of the ring, two ultrasonic sensors look for the opponent, and an L298N driver runs the motors.</dd><dt>Where it stands</dt><dd>16 students competed. I advanced from the group stage (groups of four, one winner each) to the final four, and finished second overall.</dd></dl><div class="stack">ESP32 DevKit V1 · IR sensors · Ultrasonic sensors · L298N motor driver</div>
+    </div>
+  </article>
+</section>
+
+<!-- SKILLS -->
+<section class="page" id="skills" data-title="Skills & Experience">
+  <h2>Skills</h2>
+  <div class="grid2">
+    <div>
+      <div class="skill"><b>Embedded systems</b><span>ESP32, STM32, Arduino, C/C++</span></div>
+      <div class="skill"><b>Automotive electronics</b><span>CAN bus, OBD-II, ECU and ADAS fundamentals</span></div>
+      <div class="skill"><b>Robotics</b><span>ROS 2, Gazebo, RViz, URDF</span></div>
+    </div>
+    <div>
+      <div class="skill"><b>Automation</b><span>PLC fundamentals with Siemens TIA Portal, SCADA basics</span></div>
+      <div class="skill"><b>Software and simulation</b><span>Python, MATLAB/Simulink</span></div>
+      <div class="skill"><b>Design</b><span>SolidWorks, AutoCAD, AutoCAD Electrical</span></div>
+    </div>
+  </div>
+
+  <h2>Experience</h2>
+  <ul class="tl">
+    <li><b>Engineering Associate, Utilities</b><span>Sigmatec Pharmaceutical Industries, January to September 2026. I supported two pharmaceutical water treatment stations with eight HMI panels. I traced a pneumatic valve fault to a failed I/O air card in five minutes and restored flow without interrupting the process, and cleared a station-wide pneumatic pressure fault (an unseated I/O module) within 30 minutes.</span></li>
+    <li><b>Production Specialist, then Engineering Trainee</b><span>GB Auto. As production specialist (November 2025 to January 2026) I did ECU installation, flashing, and programming on the assembly line. As trainee (May 2023 to July 2025) I supported inspection and preventive maintenance on 150+ vehicles, using OBD-II diagnostics and CAN bus fault isolation.</span></li>
+    <li><b>Mechatronics Technical Trainer and Technical Trainers Team Lead</b><span>Secondary School of Applied Technology, September 2026 to present. I teach automotive mechatronics, embedded systems, and Raspberry Pi through hands-on labs, and coordinate the trainers team.</span></li>
+  </ul>
+
+  <h2>Education</h2>
+  <ul class="tl">
+    <li><b>B.Sc. Mechatronics Engineering</b><span>New Cairo Technological University, expected 2029</span></li>
+    <li><b>Automotive Mechatronics Diploma, AHK & SIS certified</b><span>Ghabbour Applied Technology School, German Dual System, graduated June 2025</span></li></ul><h2>Certifications and training</h2><ul class="tl"><li><b>Certifications</b><span>AHK Automotive Mechatronics, SIS German Dual System, Variable Frequency Drives (VFD), CAN Bus Diagnostics and Data Interpretation, Automotive Electrical Systems, Vehicle Maintenance (GB Auto)</span></li><li><b>Training</b><span>Electrical and Industrial Automation, EPE Group (2026). General AI Fluency Track, FlyRank AI (2026).</span></li><li><b>Languages</b><span>Arabic native, English professional working proficiency, German basic (A1)</span></li>
+  </ul>
+</section>
+
+<!-- CONTACT -->
+<section class="page contact" id="contact" data-title="Contact">
+  <h2>Let’s build something reliable</h2>
+  <p class="lead">I take on embedded and automotive projects: firmware, sensor and motor interfaces, vehicle networks, and robotics prototypes. Send me a short description of what you need.</p>
+  <div style="margin-top:24px">
+    <a class="big" href="mailto:mustafa.karmallah7@gmail.com">mustafa.karmallah7@gmail.com</a>
+    <a class="big" href="https://www.linkedin.com/in/mustafa-mahmoud-a296b43a7" rel="noopener">linkedin.com/in/mustafa-mahmoud-a296b43a7</a>
+  </div>
+  <p class="note">Typical first reply: a few clarifying questions about requirements, then a scoped plan with a timeline.</p>
+</section>
+</main>
+
+<footer>Mustafa Mahmoud Karmallah · Mechatronics, embedded systems, and automotive electronics</footer>
+
+<script>
+(function(){
+  var pages=["home","projects","skills","contact"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(pages.indexOf(h)<0)h="home";
+    pages.forEach(function(p){
+      var el=document.getElementById(p);el.classList.toggle("on",p===h);
+    });
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+    });
+    document.title=document.getElementById(h).getAttribute("data-title")+" – Mustafa Mahmoud Karmallah";
+    window.scrollTo(0,0);
+  }
+  var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function gp(r,t){var n=t*4,d="";for(var i=0;i<n;i++){var a=i/n*6.2832,q=(i%4==1||i%4==2)?r:r*.8;d+=(i?"L":"M")+(q*Math.cos(a)).toFixed(1)+" "+(q*Math.sin(a)).toFixed(1)}return d+"Z"}
+  function gg(x,y,r,t,dur,dir,cls,ph){return '<g transform="translate('+x+' '+y+')"><g><animateTransform attributeName="transform" type="rotate" from="'+ph+'" to="'+(ph+dir*360)+'" dur="'+dur+'s" repeatCount="indefinite"/><path class="gearp '+cls+'" d="'+gp(r,t)+'"/><circle r="'+(r*.25)+'" class="gearp '+cls+'"/><path class="gearp '+cls+'" d="M0 0L'+(r*.6)+' 0"/></g></g>'}
+  var gears=gg(75,90,60,12,12,1,"",0)+gg(165,90,40,8,8,-1,"g2",22.5)+gg(226,90,28,6,6,1,"",30);
+  document.querySelector("#home .btn.alt").insertAdjacentHTML("afterend",'<div class="stage"><svg viewBox="0 0 270 180" role="img" aria-label="Meshing gear train">'+gears+'</svg><div class="tele"><small>Simulated telemetry, for illustration</small><div class="row"><span>engine rpm</span><b id="t1">0</b></div><div class="row"><span>steering angle</span><b id="t2">0</b></div><div class="row"><span>lidar min range</span><b id="t3">0</b></div><div class="log" id="lg"></div></div></div>');
+  var ids=["0x0C0","0x1A4","0x2B1","0x3F0","0x5A2"],lines=[],tk=0;
+  function tele(){tk+=.1;var g=function(i){return document.getElementById(i)};
+    g("t1").textContent=Math.round(2200+700*Math.sin(tk))+" rpm";
+    g("t2").textContent=(30*Math.sin(tk/2)).toFixed(1)+" deg";
+    g("t3").textContent=(1.4+.6*Math.sin(tk/3)).toFixed(2)+" m";
+    if(Math.round(tk*10)%6===0){var b="";for(var i=0;i<4;i++)b+=("0"+Math.floor(Math.random()*256).toString(16)).slice(-2).toUpperCase()+" ";lines.push(ids[Math.floor(Math.random()*5)]+"  "+b);if(lines.length>4)lines.shift();g("lg").innerHTML=lines.join("<br>")}}
+  tele();if(!rm)setInterval(tele,100);
+  var A=document.querySelectorAll(".proj aside");
+  var rot=function(v,cx,cy){return '<animateTransform attributeName="transform" type="rotate" values="'+v.replace(/(-?\d+);?/g,function(m,n){return n+' '+cx+' '+cy+';'}).replace(/;$/,'')+'" dur="3s" repeatCount="indefinite"/>'};
+  A[0].insertAdjacentHTML("beforeend",'<svg class="viz" viewBox="0 0 160 110" role="img" aria-label="Robot with LiDAR sweep moving between tables"><rect class="vm" x="4" y="4" width="152" height="102" rx="4"/><circle class="vm" cx="45" cy="34" r="9"/><circle class="vm" cx="115" cy="34" r="9"/><circle class="vm" cx="45" cy="80" r="9"/><circle class="vm" cx="115" cy="80" r="9"/><path class="vm" stroke-dasharray="3 4" d="M16 57 H144 V96 H16 Z"/><g><animateMotion dur="10s" repeatCount="indefinite" path="M16 57 H144 V96 H16 Z"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="2s" repeatCount="indefinite"/><path class="vf" d="M0 0 L30 -9 A31 31 0 0 1 30 9 Z"/></g><rect class="vr" x="-6" y="-4" width="12" height="8" rx="2"/></g></svg>');
+  A[1].insertAdjacentHTML("beforeend",'<svg class="viz" viewBox="0 0 120 120" role="img" aria-label="Steering wheel with drowsiness alert pulse"><g><animateTransform attributeName="transform" type="rotate" values="-30 60 60;30 60 60;-30 60 60" dur="5s" repeatCount="indefinite"/><circle class="vs" cx="60" cy="60" r="46"/><circle class="vs" cx="60" cy="60" r="10"/><path class="vs" d="M14 60 H50 M70 60 H106 M60 70 V106"/></g><circle class="vs" cx="60" cy="60" r="50" opacity="0"><animate attributeName="opacity" values="0;.8;0" dur="2.5s" repeatCount="indefinite"/><animate attributeName="r" values="48;58;48" dur="2.5s" repeatCount="indefinite"/></circle></svg>');
+  A[2].insertAdjacentHTML("beforeend",'<svg class="viz" viewBox="0 0 160 110" role="img" aria-label="Blister packs passing IR sensors with a servo gate"><path class="vm" d="M8 70 H152"/><rect class="vs" x="0" y="52" width="26" height="16" rx="2"><animateTransform attributeName="transform" type="translate" from="-10 0" to="170 0" dur="4s" repeatCount="indefinite"/></rect><path class="vm" stroke-dasharray="3 3" d="M60 20 V70 M100 20 V70"/><circle class="vr" cx="60" cy="20" r="4"/><circle class="vr" cx="100" cy="20" r="4"/><g><animateTransform attributeName="transform" type="rotate" values="-35 130 40;35 130 40;-35 130 40" dur="4s" repeatCount="indefinite"/><path class="vs" d="M130 40 L130 66"/></g></svg>');
+  A[3].insertAdjacentHTML("beforeend",'<svg class="viz" viewBox="0 0 160 110" role="img" aria-label="PID step response settling on the target"><path class="vm" d="M10 100 V10 M10 100 H150"/><path class="vm" stroke-dasharray="3 3" d="M10 30 H150"/><path class="vs" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" d="M10 100 C40 100 50 15 75 22 S110 32 150 30"><animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;.5;.9;1" dur="5s" repeatCount="indefinite"/></path></svg>');
+  A[6].insertAdjacentHTML("beforeend",'<svg class="viz" viewBox="0 0 160 110" role="img" aria-label="Two sumo robots, one pushing the other out of the ring"><circle class="vm" cx="80" cy="55" r="45"/><rect class="vs" x="48" y="50" width="14" height="10" rx="2"><animateTransform attributeName="transform" type="translate" values="0 0;30 0;30 0;0 0" keyTimes="0;.5;.9;1" dur="4s" repeatCount="indefinite"/></rect><rect class="vm" x="98" y="50" width="14" height="10" rx="2"><animateTransform attributeName="transform" type="translate" values="0 0;30 0;36 0;0 0" keyTimes="0;.5;.9;1" dur="4s" repeatCount="indefinite"/></rect></svg>');
+  A[5].insertAdjacentHTML("beforeend",'<svg class="viz" viewBox="0 0 150 90" role="img" aria-label="Meshing gears">'+gg(45,45,32,10,10,1,"",0)+gg(94,45,22,7,7,-1,"g2",25)+'</svg>');
+  var lv={"Embedded systems":3,"Automotive electronics":3,"Robotics":2,"Automation":2,"Software and simulation":3,"Design":3},nm=["","Fundamentals","Working knowledge","Hands-on"];
+  document.querySelectorAll(".skill").forEach(function(s){var k=lv[s.querySelector("b").textContent]||1,h='<i class="m">';for(var i=1;i<4;i++)h+='<s'+(i<=k?' class="f"':'')+'></s>';s.insertAdjacentHTML("beforeend",h+'<em>'+nm[k]+'</em></i>')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".proj,.skill,.tl li,.facts div,.stage,.note").forEach(function(el){el.classList.add("rv");io.observe(el)});
+  if(rm)document.querySelectorAll("svg").forEach(function(s){if(s.pauseAnimations)s.pauseAnimations()});
+  var IC={
+   "Embedded systems":'<svg viewBox="0 0 64 64" aria-hidden="true"><rect class="vs" x="18" y="18" width="28" height="28" rx="3"/><path class="vm" d="M24 18V8M32 18V8M40 18V8M24 46V56M32 46V56M40 46V56M18 24H8M18 32H8M18 40H8M46 24H56M46 32H56M46 40H56"><animate attributeName="opacity" values=".3;1;.3" dur="1.6s" repeatCount="indefinite"/></path><circle class="vr" cx="32" cy="32" r="4"><animate attributeName="r" values="3;6;3" dur="1.6s" repeatCount="indefinite"/></circle></svg>',
+   "Automotive electronics":'<svg viewBox="0 0 64 64" aria-hidden="true"><path class="vs" pathLength="1" stroke-dasharray=".5 .5" d="M2 24H12V40H24V24H34V40H46V24H62"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" repeatCount="indefinite"/></path><path class="vm" d="M2 44H12V28H24V44H34V28H46V44H62"/></svg>',
+   "Robotics":'<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="vm" cx="32" cy="32" r="26"/><circle class="vm" cx="32" cy="32" r="14"/><g><animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="2.5s" repeatCount="indefinite"/><path class="vf" d="M32 32L58 32A26 26 0 0 0 51 14Z"/></g><circle class="vr" cx="32" cy="32" r="3"/></svg>',
+   "Automation":'<svg viewBox="0 0 64 64" aria-hidden="true"><path class="vm" d="M4 44H60"/><circle class="vm" cx="10" cy="49" r="5"/><circle class="vm" cx="54" cy="49" r="5"/><rect class="vs" x="0" y="30" width="14" height="14" rx="2"><animateTransform attributeName="transform" type="translate" from="-6 0" to="56 0" dur="3s" repeatCount="indefinite"/></rect><circle class="vr" cx="32" cy="14" r="4"><animate attributeName="opacity" values="1;.15;1" dur="1.5s" repeatCount="indefinite"/></circle></svg>',
+   "Software and simulation":'<svg viewBox="0 0 64 64" aria-hidden="true"><path class="vs" d="M22 20L10 32L22 44M42 20L54 32L42 44"/><rect class="vr" x="30" y="24" width="4" height="16"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></svg>',
+   "Design":'<svg viewBox="-32 -32 64 64" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="8s" repeatCount="indefinite"/><path class="gearp" d="'+gp(24,9)+'"/><circle class="gearp" r="7"/></g></svg>'};
+  document.querySelectorAll(".skill").forEach(function(s){var k=s.querySelector("b").textContent;if(IC[k])s.insertAdjacentHTML("afterbegin",IC[k])});
+  var words=["ESP32 firmware","ROS 2 and Gazebo","CAN bus diagnostics","PID control","PLC and HMI systems"],wi=0,ci=0,del=false,tk=document.createElement("p");
+  tk.className="tick";tk.innerHTML='Working with <b id="tkw"></b><span class="cur"></span>';
+  document.querySelector("#home .lead").insertAdjacentElement("afterend",tk);
+  function type(){var w=words[wi],e=document.getElementById("tkw");ci+=del?-1:1;e.textContent=w.slice(0,ci);var d=del?35:70;if(!del&&ci===w.length){del=true;d=1400}else if(del&&ci===0){del=false;wi=(wi+1)%words.length;d=300}setTimeout(type,d)}
+  if(rm)document.getElementById("tkw").textContent=words[0];else type();
+  document.querySelector("#home .facts").insertAdjacentHTML("afterend",'<div class="nums"><div><b data-n="150" data-s="+">150+</b><span>vehicles supported with inspection and preventive maintenance at GB Auto</span></div><div><b data-n="5" data-s=" min">5 min</b><span>to trace a failed I/O air card behind a pneumatic valve fault at Sigmatec</span></div><div><b>2nd of 16</b><span>in my university sumo robot competition</span></div></div>');
+  var no=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;no.unobserve(e.target);var n=+e.target.dataset.n,s=e.target.dataset.s,t0=null;function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1200,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+  if(!rm)document.querySelectorAll(".nums b[data-n]").forEach(function(b){b.textContent="0"+b.dataset.s;no.observe(b)});
+  var mi="ESP32 · STM32 · Arduino · Raspberry Pi · C/C++ · Python · ROS 2 · Gazebo · CAN bus · OBD-II · PID control · MATLAB/Simulink · TIA Portal · SolidWorks · AutoCAD Electrical · ";
+  document.querySelector("#skills h2").insertAdjacentHTML("afterend",'<div class="mq" aria-hidden="true"><div>'+mi+mi+'</div></div>');
+  var pb=document.createElement("div");pb.id="pg";document.body.appendChild(pb);
+  window.addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-window.innerHeight;pb.style.width=(h>0?window.scrollY/h*100:0)+"%"},{passive:true});
+  window.addEventListener("hashchange",show);
+  show();
+})();
+</script>
+</body>
+</html>
